@@ -110,7 +110,7 @@ export default function DubaiteokClient() {
       lineEls.forEach((line) => {
         const frag = document.createDocumentFragment();
         [...line.childNodes].forEach((n) => {
-          const wrap = (txt: string, parent: DocumentFragment) => {
+          const wrap = (txt: string, parent: Node) => {
             txt.split(/\s+/).filter(Boolean).forEach((w) => {
               const s = document.createElement('span');
               s.className = 'w';
@@ -566,7 +566,7 @@ export default function DubaiteokClient() {
         ? `<table><tr><th>Date</th><th>Statut</th><th>Temps / écran</th><th>Note</th><th>Avis</th><th>Couple ?</th><th>Plairait ?</th><th>Dates</th></tr>` +
           all
             .map(
-              (s) =>
+              (s: any) =>
                 `<tr><td>${new Date(s.at).toLocaleString('fr-FR')}</td>
         <td>${s.submitted ? 'envoyé' : 'abandonné'}</td>
         <td>${s.screens.join(' · ')}</td>
@@ -648,7 +648,7 @@ export default function DubaiteokClient() {
 
   const handleExpCSV = () => {
     const rows = loadAll().map(
-      (s) =>
+      (s: any) =>
         [s.at, s.submitted, s.screens.join('|'), s.rating, (s.comment || '').replace(/;/g, ','), s.q1, s.q2, s.range].join(';')
     );
     dl(
@@ -833,7 +833,7 @@ export default function DubaiteokClient() {
             </h1>
             <div id="galAcc">
               {galleryKeys.map((k, ki) => {
-                const items = GAL[k].items;
+                const items = GAL[k as keyof typeof GAL].items;
                 const isOpen = openAccIndex === ki;
                 return (
                   <div key={k} className={`acc ${isOpen ? 'open' : ''}`}>
@@ -846,9 +846,9 @@ export default function DubaiteokClient() {
                       <svg className="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg>
                     </button>
                     <div className="acc-body">
-                      <p className="galvar serif">{GAL[k].var}</p>
+                      <p className="galvar serif">{GAL[k as keyof typeof GAL].var}</p>
                       <div className="galGrid fade">
-                        {items.map((it, n) => (
+                        {items.map((it: any, n: number) => (
                           <figure key={it.t} className={`g${n === 0 ? ' big' : ''}`}>
                             <img src={`https://picsum.photos/seed/${it.s}/640/480.jpg`} alt={it.t} />
                             <figcaption>
