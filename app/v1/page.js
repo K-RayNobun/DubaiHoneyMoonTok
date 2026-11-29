@@ -1,5 +1,6 @@
 'use client'
 import { ExperienceProvider } from '@/components/ExperienceContext'
+import SableFine from '@/components/SableFine'
 import Hud from '@/components/Hud'
 import RailActions from '@/components/RailActions'
 import HeroScreen from '@/components/screens/HeroScreen'
@@ -13,6 +14,7 @@ import ReviewScreen from '@/components/screens/ReviewScreen'
 export default function Page() {
   return (
     <ExperienceProvider>
+      <SableFine />
       <Hud />
       <div id="scroller">
         <HeroScreen />
